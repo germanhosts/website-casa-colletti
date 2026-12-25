@@ -57,7 +57,10 @@ def main():
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
-    if old and old.get("booked") == data["booked"]:
+    # Write at least once a day: guests see a current date, and GitHub does not
+    # switch off the schedule after 60 days without activity.
+    same_day = bool(old) and str(old.get("updated", ""))[:10] == data["updated"][:10]
+    if old and old.get("booked") == data["booked"] and same_day:
         print("No change in availability")
         return
     with open(OUT, "w", encoding="utf-8") as f:
