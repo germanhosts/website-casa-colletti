@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.casa-colletti.com/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.casa-colletti.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.casa-colletti.com/de.html" />
     <image:image><image:loc>https://www.casa-colletti.com/images/casa-colletti-on-the-hillside-above.jpg</image:loc></image:image>
@@ -26,7 +26,6 @@
     <image:image><image:loc>https://www.casa-colletti.com/images/evening-light-on-the-kitchen-shelf.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.casa-colletti.com/images/fir-trees-and-the-alpi-apuane.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.casa-colletti.com/images/hiking-path-along-an-old-stone.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.casa-colletti.com/images/natural-pools-in-the-lombricese-valley.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.casa-colletti.com/images/limestone-climbing-crag-near-casoli.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.casa-colletti.com/images/evening-view-down-the-valley-to.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.casa-colletti.com/images/climber-on-a-limestone-wall-in.jpg</image:loc></image:image>
@@ -40,7 +39,7 @@
   </url>
   <url>
     <loc>https://www.casa-colletti.com/de.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.casa-colletti.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.casa-colletti.com/de.html" />
   </url>
