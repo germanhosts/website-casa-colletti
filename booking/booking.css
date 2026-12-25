@@ -57,3 +57,15 @@
   .ccb-row{grid-template-columns:1fr;gap:0}
   .ccb-upd{margin-left:0}
 }
+
+/* readability and touch targets */
+.ccb-guests,.ccb-dates,.ccb-form label{font-size:.85rem;letter-spacing:.04em}
+.ccb-guests select,.ccb-form input,.ccb-form textarea{font-size:16px}
+.ccb-pet{min-height:44px}
+.ccb-pet input{width:22px;height:22px}
+.ccb-arrow{width:44px;height:44px}
+.ccb-nav{top:-10px}
+.ccb-mtitle{font-size:.9rem;letter-spacing:.08em;font-weight:600}
+.ccb-dow{font-size:.8rem}
+.ccb-small,.ccb-legend{font-size:.88rem}
+.ccb-day.booked{color:#8f8678}

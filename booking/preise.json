@@ -13,6 +13,7 @@
 
   "gesperrt": [
     { "von": "2026-12-19", "bis": "2027-01-03", "notiz": "Weihnachten 2026" },
+    { "von": "2027-01-30", "bis": "2027-02-07", "notiz": "Winterferien 2027" },
     { "von": "2027-03-20", "bis": "2027-04-04", "notiz": "Ostern 2027" },
     { "von": "2027-07-03", "bis": "2027-08-12", "notiz": "Sommer 2027" },
     { "von": "2027-10-09", "bis": "2027-10-24", "notiz": "Herbst 2027" },

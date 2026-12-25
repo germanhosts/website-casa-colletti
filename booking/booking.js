@@ -13,11 +13,11 @@
       nights: 'nights', night: 'night', cleaning: 'Final cleaning', total: 'Total', pp: 'per person per night', rev: function (p) { return 'Well-reviewed guest discount ' + p + '%'; }, revNote: 'Got good guest reviews on Airbnb? Send us a screenshot of your profile after your enquiry and we\'ll take the discount off.', revRow: function (p) { return 'Well-reviewed guest discount ' + p + '% (after review)'; }, revMail: 'screenshot of Airbnb reviews to follow',
       minStay: function (n) { return 'Minimum stay is ' + n + ' nights.'; },
       notFree: 'Some nights in this period are already booked. Please choose other dates.',
-      taxNote: 'No hidden costs. Your price includes bed linen and towels, shower gel, shampoo and soap, final cleaning, tourist tax, heating, electricity and water, Wi-Fi, a basket of firewood for the fireplace and kitchen basics.', tax: 'Tourist tax', pet: 'With pet', petFee: 'Pet fee', extra: 'Additional guests', discount: function (p) { return 'Long-stay discount ' + p + '%'; },
+      taxNote: 'No hidden costs. The total already includes everything: bed linen and towels, shower gel, shampoo and soap, final cleaning, tourist tax, heating, electricity and water, Wi-Fi, a basket of firewood for the fireplace and kitchen basics.', tax: 'Tourist tax', pet: 'With pet', petFee: 'Pet fee', extra: 'Additional guests', discount: function (p) { return 'Long-stay discount ' + p + '%'; },
       noObligation: 'This is a request, not a binding booking. We confirm availability and send payment details within a day.',
       name: 'Name', email: 'Email', phone: 'Phone (optional)', message: 'Message (optional)',
       send: 'Send booking request', sending: 'Sending…', reset: 'Clear dates',
-      privacy: 'Your details are only used to answer your request.',
+      privacy: 'Your details are only used to answer your request. <a href="impressum.html#en" style="text-decoration:underline">Privacy policy</a>',
       thanks: 'Thank you! Your request has been sent. We usually reply within a day.',
       error: 'Something went wrong. Please write to us directly:',
       updated: 'Availability updated',
@@ -34,11 +34,11 @@
       nights: 'Nächte', night: 'Nacht', cleaning: 'Endreinigung', total: 'Gesamt', pp: 'pro Person und Nacht', rev: function (p) { return 'Rabatt für gut bewertete Gäste ' + p + ' %'; }, revNote: 'Du hast gute Bewertungen als Gast auf Airbnb? Schick uns nach deiner Anfrage einen Screenshot deines Profils, dann ziehen wir den Rabatt ab.', revRow: function (p) { return 'Rabatt für gut bewertete Gäste ' + p + ' % (nach Prüfung)'; }, revMail: 'Screenshot der Airbnb-Bewertungen folgt',
       minStay: function (n) { return 'Der Mindestaufenthalt beträgt ' + n + ' Nächte.'; },
       notFree: 'In diesem Zeitraum sind schon Nächte belegt. Bitte wähle andere Daten.',
-      taxNote: 'Keine versteckten Kosten. Im Preis enthalten: Bettwäsche und Handtücher, Duschgel, Shampoo und Seife, Endreinigung, Kurtaxe, Heizung, Strom und Wasser, WLAN, ein Korb Feuerholz für den Kamin und eine Grundausstattung für die Küche.', tax: 'Kurtaxe', pet: 'Mit Haustier', petFee: 'Haustiergebühr', extra: 'Weitere Gäste', discount: function (p) { return 'Rabatt für längeren Aufenthalt ' + p + ' %'; },
+      taxNote: 'Keine versteckten Kosten. Im Gesamtpreis ist alles enthalten: Bettwäsche und Handtücher, Duschgel, Shampoo und Seife, Endreinigung, Kurtaxe, Heizung, Strom und Wasser, WLAN, ein Korb Feuerholz für den Kamin und eine Grundausstattung für die Küche.', tax: 'Kurtaxe', pet: 'Mit Haustier', petFee: 'Haustiergebühr', extra: 'Weitere Gäste', discount: function (p) { return 'Rabatt für längeren Aufenthalt ' + p + ' %'; },
       noObligation: 'Das ist eine Anfrage, noch keine verbindliche Buchung. Wir bestätigen die Verfügbarkeit und schicken dir innerhalb eines Tages die Zahlungsdaten.',
       name: 'Name', email: 'E-Mail', phone: 'Telefon (optional)', message: 'Nachricht (optional)',
       send: 'Buchungsanfrage senden', sending: 'Wird gesendet…', reset: 'Daten löschen',
-      privacy: 'Deine Angaben nutzen wir nur, um deine Anfrage zu beantworten.',
+      privacy: 'Deine Angaben nutzen wir nur, um deine Anfrage zu beantworten. <a href="impressum.html" style="text-decoration:underline">Datenschutz</a>',
       thanks: 'Danke! Deine Anfrage ist bei uns angekommen. Wir melden uns meist innerhalb eines Tages.',
       error: 'Da ist etwas schiefgegangen. Schreib uns bitte direkt:',
       updated: 'Verfügbarkeit aktualisiert',
@@ -143,7 +143,7 @@
     var bust = '?v=' + Date.now();
     Promise.all([
       fetch(base + 'preise.json' + bust).then(function (r) { if (!r.ok) throw 0; return r.json(); }),
-      fetch(base + 'availability.json' + bust).then(function (r) { return r.ok ? r.json() : { booked: [] }; }).catch(function () { return { booked: [] }; })
+      fetch(base + 'availability.json' + bust).then(function (r) { if (!r.ok) throw 0; return r.json(); }) // never show booked nights as free
     ]).then(function (res) {
       state.cfg = res[0];
       (res[1].booked || []).forEach(function (d) { state.booked[d] = true; });
@@ -152,6 +152,10 @@
       });
       state.updated = res[1].updated;
       var now = new Date(); state.view = new Date(now.getFullYear(), now.getMonth(), 1);
+      // open the calendar in the first month that still has a free night
+      for (var i = 0, d1 = state.today; i < 730; i++, d1 = addDays(d1, 1)) {
+        if (!state.booked[d1]) { var f1 = parse(d1); state.view = new Date(f1.getFullYear(), f1.getMonth(), 1); break; }
+      }
       build();
     }).catch(function () {
       root.innerHTML = '<p class="ccb-msg">' + t.loadError + ' <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>';
@@ -254,6 +258,8 @@
         if (state.checkOut === ds) cls.push('end');
         if (state.checkIn && state.checkOut && ds > state.checkIn && ds < state.checkOut) cls.push('inrange');
         b.className = cls.join(' ');
+        b.setAttribute('aria-label', fmtDate(ds) + (past ? '' : ', ' + (booked ? t.legendBooked : t.legendFree)));
+        if (state.checkIn === ds || state.checkOut === ds) b.setAttribute('aria-pressed', 'true');
         if (past || (booked && !canCheckout)) b.disabled = true;
         b.addEventListener('click', onDay);
         grid.appendChild(b);
@@ -366,7 +372,8 @@
         form.innerHTML = '<p class="ccb-thanks">' + t.thanks + '</p>';
       }).catch(function () {
         btn.disabled = false; btn.textContent = t.send;
-        var p = el('p', { 'class': 'ccb-small ccb-err' }, t.error + ' <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>');
+        var old = form.querySelector('.ccb-err'); if (old) old.remove();
+        var p = el('p', { 'class': 'ccb-small ccb-err', role: 'alert' }, t.error + ' <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>');
         form.appendChild(p);
       });
     }
